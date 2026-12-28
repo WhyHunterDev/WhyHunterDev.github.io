@@ -1,0 +1,34 @@
+# Arma el instalador de Xyro Fans para Windows y lo publica en el release fijo «xyro-fans».
+# De ahí se descarga desde creators.xyrostudio.net/fans/descargar y la app se actualiza sola.
+name: Xyro Fans para Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-bvv3uf"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-builder --win --x64 --publish never
+      - name: Publicar en el release xyro-fans
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          R="${{ github.repository }}"
+          if ! gh release view xyro-fans --repo "$R" >/dev/null 2>&1; then
+            gh release create xyro-fans --repo "$R" --target "${{ github.sha }}" --latest=false \
+              --title "Xyro Fans para Windows" --notes "Instalador de Xyro Fans. Descarga: XyroFans-Setup.exe"
+          fi
+          gh release upload xyro-fans dist/XyroFans-Setup.exe dist/XyroFans-Setup.exe.blockmap dist/latest.yml --repo "$R" --clobber
+          gh release edit xyro-fans --repo "$R" --notes "Xyro Fans $V para Windows (build ${{ github.run_number }}). Descarga: XyroFans-Setup.exe"

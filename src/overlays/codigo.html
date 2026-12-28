@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Código · Xyro Fans</title>
+<link rel="stylesheet" href="/overlay/comun.css">
+<style>
+.c{margin:10px;padding:16px 20px;border-radius:22px;background:linear-gradient(120deg,#18181cee,#3b0764ee);border:1px solid #a855f788;display:grid;gap:4px;box-shadow:0 14px 40px #0008;animation:latido 6s ease-in-out infinite}
+.a{font-size:20px}.b{font-size:14px;color:#e9d5ff;font-weight:500}.u{color:#f0abfc}
+@keyframes latido{50%{box-shadow:0 14px 40px #0008,0 0 36px #a855f766}}
+</style></head>
+<body><div class="c"><span class="a">💜 ¿Eres de la comunidad? Escribe tu código de 4 dígitos</span>
+<span class="b">Suma puntos, sube de nivel y entra al top · <span class="u" id="u"></span></span></div>
+<script src="/overlay/comun.js"></script>
+<script>
+XF.datos().then((d) => {
+  if (d.comunidad) document.getElementById("u").textContent = `${(d.servidor || "").replace(/^https?:\/\//, "")}/fans/${d.comunidad.slug}`;
+});
+</script></body></html>

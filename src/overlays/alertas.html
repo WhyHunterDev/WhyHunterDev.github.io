@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Alertas · Xyro Fans</title>
+<link rel="stylesheet" href="/overlay/comun.css">
+<style>
+#zona{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:20px}
+.al{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:999px;background:linear-gradient(120deg,#18181cf0,#2e1065f0);border:1px solid #a855f788;box-shadow:0 14px 40px #0009,0 0 30px #a855f744;animation:entra .5s cubic-bezier(.2,.8,.2,1),sale .4s ease 5.6s forwards}
+.al.oro{background:linear-gradient(120deg,#1c1917f0,#78350ff0);border-color:#facc1599;box-shadow:0 14px 40px #0009,0 0 30px #facc1544}
+.al .tx{display:grid}
+.al .t1{font-size:18px}.al .t2{font-size:13px;color:#e9d5ff;font-weight:500}
+.al .pts{font-size:22px;font-weight:800;color:#86efac;margin-left:6px}
+@keyframes entra{from{opacity:0;transform:translateY(20px) scale(.9)}}
+@keyframes sale{to{opacity:0;transform:translateY(-10px) scale(.95)}}
+</style></head>
+<body><div id="zona"></div>
+<script src="/overlay/comun.js"></script>
+<script>
+const zona = document.getElementById("zona");
+const TXT = {
+  comentario_live: "comentó en el live", like_live: "dio likes", regalo_live: "¡apoyó con un regalo!",
+  vista_live: "sigue en el live", follow: "¡nuevo seguidor!", sub: "¡se suscribió!",
+};
+let ultimo = 0;
+function alerta(nombre, t2, pts, oro) {
+  const d = XF.el("div", "al" + (oro ? " oro" : ""));
+  const tx = XF.el("div", "tx");
+  tx.append(XF.el("span", "t1", nombre), XF.el("span", "t2", t2));
+  d.append(XF.av(nombre), tx);
+  if (pts) d.append(XF.el("span", "pts", "+" + pts));
+  zona.append(d);
+  while (zona.children.length > 4) zona.firstElementChild.remove();
+  setTimeout(() => d.remove(), 6200);
+}
+XF.escuchar((m) => {
+  if (m.canal === "puntos") {
+    if (m.codigo) return alerta(m.fan?.alias || m.usuario, `🔗 se unió desde ${m.plataforma} · Nivel ${m.fan?.nivel || 1}`, m.puntos, true);
+    // solo lo importante: regalos, subs, follows y comentarios con puntos (máx 1 cada 2 s)
+    if (m.tipo === "vista_live" || m.tipo === "like_live") return;
+    if (m.tipo === "comentario_live" && Date.now() - ultimo < 2000) return;
+    ultimo = Date.now();
+    alerta(m.fan?.alias || m.usuario, `${TXT[m.tipo] || ""} · Nivel ${m.fan?.nivel || 1}`, m.puntos, m.tipo === "regalo_live" || m.tipo === "sub");
+  }
+});
+</script></body></html>

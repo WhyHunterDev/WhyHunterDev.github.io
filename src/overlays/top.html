@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Top · Xyro Fans</title>
+<link rel="stylesheet" href="/overlay/comun.css">
+<style>
+.caja{padding:16px;border-radius:24px;background:linear-gradient(160deg,#18181ce6,#09090be6);border:1px solid #a855f755;box-shadow:0 20px 60px #0008}
+.tit{display:flex;align-items:center;gap:8px;font-size:15px;color:#e9d5ff;margin-bottom:10px;letter-spacing:.02em}
+.tit b{color:#fff}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:#ffffff0d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+li.nuevo{animation:sube .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.pos{width:26px;text-align:center;font-weight:800;color:#a1a1aa}
+li:nth-child(1){background:linear-gradient(90deg,#facc1530,#ffffff0d)}li:nth-child(1) .pos{color:#facc15}
+li:nth-child(2) .pos{color:#e4e4e7}li:nth-child(3) .pos{color:#fb923c}
+.nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pts{font-variant-numeric:tabular-nums;color:#d8b4fe}
+.pie{margin-top:10px;font-size:12px;color:#a1a1aa;text-align:center}
+body.horizontal .caja{display:flex;align-items:center;gap:14px;padding:10px 14px}
+body.horizontal .tit{margin:0;flex:none;writing-mode:horizontal-tb}
+body.horizontal ol{display:flex;gap:8px;flex:1;overflow:hidden}
+body.horizontal li{flex:none}
+body.horizontal .pie{display:none}
+</style></head>
+<body>
+<div class="caja"><div class="tit">🏆 <b id="t"></b></div><ol id="l"></ol><p class="pie" id="pie"></p></div>
+<script src="/overlay/comun.js"></script>
+<script>
+const periodo = XF.q.get("periodo") === "siempre" ? "siempre" : "hoy";
+const tipo = ["activos", "vistas", "apoyos"].includes(XF.q.get("tipo")) ? XF.q.get("tipo") : "activos";
+const max = Math.min(10, Number(XF.q.get("max")) || (XF.q.get("forma") === "horizontal" ? 4 : 10));
+if (XF.q.get("forma") === "horizontal") document.body.classList.add("horizontal");
+const nombres = { activos: "Top fans", vistas: "Más tiempo en el live", apoyos: "Top apoyos" };
+document.getElementById("t").textContent = `${nombres[tipo]} ${periodo === "hoy" ? "de hoy" : "de siempre"}`;
+let antes = new Set();
+async function pintar() {
+  const d = await XF.datos();
+  const rows = (d.tops?.[periodo]?.[tipo] || []).slice(0, max);
+  const ol = document.getElementById("l");
+  ol.replaceChildren();
+  const ahora = new Set();
+  for (const r of rows) {
+    const li = XF.el("li", antes.has(r.alias) ? "" : "nuevo");
+    const nom = XF.el("span", "nom", r.alias);
+    nom.append(XF.el("span", "niv", "Nv " + r.nivel));
+    li.append(XF.el("span", "pos", String(r.puesto)), XF.av(r.alias, r.foto_url), nom, XF.el("span", "pts", Number(r.puntos).toLocaleString()));
+    ol.append(li);
+    ahora.add(r.alias);
+  }
+  if (!rows.length) ol.append(XF.el("li", "", "¡Sé el primero del top!"));
+  antes = ahora;
+  const c = d.comunidad;
+  document.getElementById("pie").textContent = c ? `Únete: ${(d.servidor || "").replace(/^https?:\/\//, "")}/fans/${c.slug}` : "";
+}
+pintar();
+XF.escuchar((m) => m.canal === "datos" && pintar());
+setInterval(pintar, 30000);
+</script>
+</body></html>

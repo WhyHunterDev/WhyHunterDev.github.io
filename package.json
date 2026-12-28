@@ -1,0 +1,68 @@
+{
+  "name": "xyro-fans",
+  "productName": "Xyro Fans",
+  "version": "0.1.0",
+  "description": "Xyro Fans para Windows: tu comunidad, tus tops y tus lives de TikTok, Twitch y Kick en un solo lugar.",
+  "author": "XyroStudio",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "dist:win": "electron-builder --win --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "tiktok-live-connector": "^2.6.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "net.xyrostudio.fans",
+    "productName": "Xyro Fans",
+    "copyright": "© XyroStudio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "XyroFans-Setup.${ext}",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xyro Fans",
+      "artifactName": "XyroFans-Setup.${ext}",
+      "language": "3082"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/WhyHunterDev/WhyHunterDev.github.io/releases/download/xyro-fans"
+      }
+    ]
+  }
+}

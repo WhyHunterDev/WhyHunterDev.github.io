@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'">
+<title>Xyro Fans</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Vincular -->
+<section id="v-vincular" class="vista vincular" hidden>
+  <div class="vin-caja">
+    <img src="logo.svg" alt="" class="vin-logo">
+    <h1>Xyro <span class="neon">Fans</span></h1>
+    <p class="sub">Tu comunidad, tus tops y tus lives en un solo lugar.</p>
+    <ol class="pasos">
+      <li>Entra a tu panel de Xyro Fans en la web.</li>
+      <li>En «App Xyro Fans para Windows» pulsa <b>Sacar código</b>.</li>
+      <li>Escribe aquí ese código de 8 letras.</li>
+    </ol>
+    <form id="f-vincular">
+      <input id="i-codigo" maxlength="9" autocomplete="off" spellcheck="false" placeholder="ABCD-2345" aria-label="Código de 8 letras">
+      <button class="btn" type="submit">Vincular</button>
+    </form>
+    <p id="vin-error" class="error" role="alert"></p>
+    <button id="b-panel-web" class="link" type="button">Abrir mi panel en la web ↗</button>
+  </div>
+</section>
+
+<!-- App -->
+<section id="v-app" class="vista app" hidden>
+  <aside class="lado">
+    <div class="marca"><img src="logo.svg" alt=""><span>Xyro <b class="neon">Fans</b></span></div>
+    <div class="com">
+      <span id="com-foto" class="avatar grande"></span>
+      <div><p id="com-nombre" class="com-nombre"></p><p id="com-slug" class="muted chico"></p></div>
+    </div>
+    <nav>
+      <button data-tab="comunidad" class="on">🏠 Comunidad</button>
+      <button data-tab="vivo">🔴 En vivo <span id="dot-vivo" class="dot"></span></button>
+      <button data-tab="overlays">🎬 Overlays OBS</button>
+      <button data-tab="ajustes">⚙️ Ajustes</button>
+    </nav>
+    <div id="upd" class="upd" hidden></div>
+    <p class="muted chico ver">v<span id="ver"></span></p>
+  </aside>
+
+  <main>
+    <!-- Comunidad -->
+    <div class="tab" id="t-comunidad">
+      <header class="cab">
+        <h2>Tu comunidad</h2>
+        <button id="b-ver-web" class="btn sec" type="button">Ver en la web ↗</button>
+      </header>
+      <div class="stats">
+        <div class="stat"><p class="n" id="s-fans">0</p><p class="muted">fans</p></div>
+        <div class="stat"><p class="n" id="s-nuevos">0</p><p class="muted">nuevos hoy</p></div>
+        <div class="stat"><p class="n" id="s-puntos">0</p><p class="muted">puntos repartidos hoy</p></div>
+        <div class="stat"><p class="n" id="s-activos">0</p><p class="muted">fans activos hoy</p></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-cab"><h3>🏆 Top de la comunidad</h3>
+            <div class="seg" id="seg-top">
+              <button data-k="hoy.activos" class="on">Hoy</button>
+              <button data-k="hoy.vistas">Vistas hoy</button>
+              <button data-k="hoy.apoyos">Apoyos hoy</button>
+              <button data-k="siempre.activos">Siempre</button>
+            </div>
+          </div>
+          <ol id="l-top" class="rank"></ol>
+        </div>
+        <div class="card">
+          <div class="card-cab"><h3>⚡ Actividad</h3></div>
+          <ul id="l-act" class="act"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-cab"><h3>👋 Nuevos fans</h3></div>
+        <ul id="l-nuevos" class="chips"></ul>
+      </div>
+    </div>
+
+    <!-- En vivo -->
+    <div class="tab" id="t-vivo" hidden>
+      <header class="cab"><h2>En vivo</h2><p class="muted">Conecta tus lives y tus fans suman puntos solos.</p></header>
+      <div class="plataformas">
+        <div class="plat" data-p="tiktok">
+          <div class="plat-cab"><span class="ico tiktok">♪</span><b>TikTok</b><span class="estado"></span></div>
+          <div class="fila"><span class="pre">@</span><input placeholder="tu_usuario" spellcheck="false"><button class="btn mini">Conectar</button></div>
+          <p class="det muted chico"></p>
+        </div>
+        <div class="plat" data-p="twitch">
+          <div class="plat-cab"><span class="ico twitch">◆</span><b>Twitch</b><span class="estado"></span></div>
+          <div class="fila"><span class="pre">/</span><input placeholder="tu_canal" spellcheck="false"><button class="btn mini">Conectar</button></div>
+          <p class="det muted chico"></p>
+        </div>
+        <div class="plat" data-p="kick">
+          <div class="plat-cab"><span class="ico kick">K</span><b>Kick</b><span class="estado"></span></div>
+          <div class="fila"><span class="pre">/</span><input placeholder="tu_canal" spellcheck="false"><button class="btn mini">Conectar</button></div>
+          <p class="det muted chico"></p>
+        </div>
+      </div>
+      <div class="tip">💡 Para sumar puntos, cada fan escribe <b>una vez</b> en tu chat su código de 4 dígitos (lo ve en su perfil de tu comunidad). Desde ahí la app lo reconoce solo.</div>
+      <div class="contadores">
+        <span>💬 <b id="c-mensajes">0</b> mensajes</span>
+        <span>❤️ <b id="c-likes">0</b> likes</span>
+        <span>🎁 <b id="c-regalos">0</b> regalos</span>
+        <span>🔗 <b id="c-vinculos">0</b> fans vinculados hoy</span>
+        <span>⭐ <b id="c-enviados">0</b> puntos registrados</span>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-cab"><h3>Chat en vivo</h3></div><ul id="l-feed" class="feed"></ul></div>
+        <div class="card"><div class="card-cab"><h3>Puntos para tus fans</h3></div><ul id="l-puntos" class="feed"></ul></div>
+      </div>
+    </div>
+
+    <!-- Overlays -->
+    <div class="tab" id="t-overlays" hidden>
+      <header class="cab"><h2>Overlays para OBS</h2><p class="muted">En OBS: Fuente → Navegador → pega el enlace.</p></header>
+      <div class="ovs" id="ovs"></div>
+      <button id="b-probar" class="btn sec" type="button">Probar una alerta</button>
+    </div>
+
+    <!-- Ajustes -->
+    <div class="tab" id="t-ajustes" hidden>
+      <header class="cab"><h2>Ajustes</h2></header>
+      <div class="card ajustes">
+        <label class="sw"><input type="checkbox" id="a-auto"> Conectar mis lives solo al abrir la app</label>
+        <div>
+          <p class="muted chico">Servidor de Xyro Fans</p>
+          <div class="fila"><input id="a-servidor" spellcheck="false"><button id="b-servidor" class="btn mini sec">Guardar</button></div>
+        </div>
+        <button id="b-desvincular" class="btn peligro" type="button">Desvincular esta PC</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
